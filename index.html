@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="کلینیک دندانپزشکی تخصصی و VIP - ارائه تمامی خدمات زیبایی، ایمپلنت، ارتودنسی و ترمیمی با پیشرفته‌ترین تجهیزات روز دنیا.">
+    <meta name="keywords" content="دندانپزشکی, ایمپلنت, کامپوزیت, لمینت, ارتودنسی, زیبایی دندان">
+    <meta name="author" content="Royal Dental Clinic">
+    <meta property="og:title" content="کلینیک دندانپزشکی تخصصی رویال | Royal Dental Clinic">
+    <meta property="og:description" content="تجربه دندانپزشکی بدون درد با پیشرفته‌ترین تکنولوژی‌های روز دنیا.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0B132B">
+
+    <title>کلینیک تخصصی دندانپزشکی رویال | Royal Dental</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- External Libraries CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "name": "کلینیک دندانپزشکی رویال",
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09",
+      "telephone": "+982112345678",
+      "email": "info@royaldental.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "خیابان فرشته، پلاک ۱۰۰",
+        "addressLocality": "تهران",
+        "addressCountry": "IR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "opens": "09:00",
+        "closes": "21:00"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-follower" id="cursor-follower"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-content">
+            <div class="tooth-icon-animated">
+                <i class="fa-solid fa-tooth"></i>
+            </div>
+            <h2 class="loader-title">ROYAL DENTAL CLINIC</h2>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-tooth logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-title">ROYAL</span>
+                    <span class="logo-subtitle">DENTAL CLINIC</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" data-i18n="nav_home">صفحه اصلی</a></li>
+                    <li><a href="#about" class="nav-link" data-i18n="nav_about">درباره ما</a></li>
+                    <li class="dropdown">
+                        <a href="#services" class="nav-link" data-i18n="nav_services">خدمات تخصصی <i class="fa-solid fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#services" data-service="implant"><i class="fa-solid fa-screw"></i> ایمپلنت دیجیتال</a></li>
+                            <li><a href="#services" data-service="ortho"><i class="fa-solid fa-teeth-open"></i> ارتودنسی نامرئی</a></li>
+                            <li><a href="#services" data-service="cosmetic"><i class="fa-solid fa-wand-magic-sparkles"></i> اصلاح طرح لبخند</a></li>
+                            <li><a href="#services" data-service="whitening"><i class="fa-solid fa-sparkles"></i> بلیچینگ و سفیدکردن</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#doctors" class="nav-link" data-i18n="nav_doctors">پزشکان</a></li>
+                    <li><a href="#gallery" class="nav-link" data-i18n="nav_gallery">نمونه‌کارها</a></li>
+                    <li><a href="#blog" class="nav-link" data-i18n="nav_blog">مجله پزشکی</a></li>
+                    <li><a href="#contact" class="nav-link" data-i18n="nav_contact">تماس با ما</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Language Toggle -->
+                <button class="icon-btn lang-btn" id="lang-toggle" aria-label="Toggle Language">
+                    <span id="lang-label">EN</span>
+                </button>
+
+                <!-- Admin Modal Trigger -->
+                <button class="btn btn-outline" id="admin-btn">
+                    <i class="fa-solid fa-gauge-high"></i> <span data-i18n="btn_admin">پنل مدیریت</span>
+                </button>
+
+                <!-- Appointment Button -->
+                <a href="#appointment" class="btn btn-primary btn-glow">
+                    <i class="fa-regular fa-calendar-check"></i> <span data-i18n="btn_appointment">نوبت‌دهی آنلاین</span>
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="home">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="badge-tag">
+                        <i class="fa-solid fa-crown"></i> <span data-i18n="hero_badge">پیشرو در دندانپزشکی دیجیتال و زیبایی</span>
+                    </div>
+                    <h1 class="hero-title" data-i18n="hero_title">
+                        لبخندی درخشان، <br><span class="gradient-text">به زیبایی و اصالت رویال</span>
+                    </h1>
+                    <p class="hero-description" data-i18n="hero_desc">
+                        تجربه‌ای متفاوت از خدمات تخصصی دندانپزشکی در محیطی آرامش‌بخش، بدون درد و با بهره‌گیری از هوش مصنوعی و اسکنرهای سه‌بعدی پیشرفته.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#appointment" class="btn btn-primary btn-lg">
+                            <span data-i18n="hero_btn_primary">رزرو وقت مشاوره رایگان</span>
+                            <i class="fa-solid fa-arrow-left icon-rtl"></i>
+                        </a>
+                        <a href="#gallery" class="btn btn-glass btn-lg">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span data-i18n="hero_btn_secondary">مشاهده گالری قبل و بعد</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span data-i18n="feat_1">۱۰ سال ضمانت کتبی</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-microscope"></i>
+                            <span data-i18n="feat_2">تجهیزات آلمانی ۲۰۲۶</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-user-doctor"></i>
+                            <span data-i18n="feat_3">کادر متخصص دانشگاهی</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" data-aos="fade-left" data-aos-duration="1200">
+                    <div class="glass-card hero-card-main">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Royal Dental Clinic Interior" class="hero-img" loading="eager">
+                        <div class="floating-badge badge-top">
+                            <i class="fa-solid fa-star text-gold"></i>
+                            <div>
+                                <strong>۴.۹ / ۵</strong>
+                                <span>رضایت بالای ۱۲,۰۰۰ بیمار</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-bottom">
+                            <i class="fa-solid fa-tooth text-accent"></i>
+                            <div>
+                                <strong>ایمپلنت یک‌روزه</strong>
+                                <span>بدون جراحی و درد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS COUNTER SECTION -->
+        <section class="stats-section section-padding">
+            <div class="container grid-4">
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-icon"><i class="fa-solid fa-hospital-user"></i></div>
+                    <div class="stat-number" data-target="15000">0</div>
+                    <p class="stat-label" data-i18n="stat_patients">بیمار راضی و درمان‌شده</p>
+                </div>
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+                    <div class="stat-number" data-target="18">0</div>
+                    <p class="stat-label" data-i18n="stat_experience">سال سابقه درخشان</p>
+                </div>
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="stat-number" data-target="12">0</div>
+                    <p class="stat-label" data-i18n="stat_doctors">پزشک متخصص و فوق‌تخصص</p>
+                </div>
+                <div class="stat-card glass-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <div class="stat-number" data-target="100">0</div>
+                    <p class="stat-label" data-i18n="stat_guarantee">درصد تضمین کیفیت خدمات</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section section-padding" id="about">
+            <div class="container grid-2 align-center">
+                <div class="about-images" data-aos="fade-right">
+                    <div class="img-grid">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="Dental Equipment" class="grid-img img-1" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80" alt="Doctor Consultation" class="grid-img img-2" loading="lazy">
+                    </div>
+                </div>
+                <div class="about-content" data-aos="fade-left">
+                    <span class="section-subtitle" data-i18n="about_subtitle">درباره کلینیک رویال</span>
+                    <h2 class="section-title" data-i18n="about_title">استاندارهای جهانی دندانپزشکی در قلب تهران</h2>
+                    <p class="section-text" data-i18n="about_desc1">
+                        کلینیک دندانپزشکی رویال از سال ۱۳۸۷ با هدف ارائه خدمات نوین دندانپزشکی بر پایه آخرین دستاوردهای علمی دنیا تأسیس شد. ما مجهز به اسکنرهای سه‌بعدی CAD/CAM، میکروسکوپ‌های پیشرفته درمان ریشه و سیستم‌های لیزر دندانپزشکی هستیم.
+                    </p>
+                    <div class="about-tabs">
+                        <div class="tab-header">
+                            <button class="tab-btn active" data-tab="mission">مأموریت ما</button>
+                            <button class="tab-btn" data-tab="vision">چشم‌انداز</button>
+                            <button class="tab-btn" data-tab="tech">تکنولوژی‌ها</button>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="mission">
+                                ارائه خدمات دندانپزشکی کاملاً بدون درد، در محیطی کاملاً ایزوله و استریل، با رویکرد حفظ حداکثری بافت طبیعی دندان.
+                            </div>
+                            <div class="tab-pane" id="vision">
+                                تبدیل شدن به مرجع اصلی دندانپزشکی دیجیتال و زیبایی در خاورمیانه تا سال ۲۰۳۰.
+                            </div>
+                            <div class="tab-pane" id="tech">
+                                استفاده از پرینترهای ۳ بعدی، سیستم عکسبرداری CBCT با کمترین دوز پرتو، و بیحسی‌های کامپیوتری بدون سوزن.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="services-section section-padding bg-alt" id="services">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle" data-i18n="services_subtitle">خدمات تخصصی ما</span>
+                    <h2 class="section-title" data-i18n="services_title">پوشش کامل تمام نیازهای دهان و دندان</h2>
+                </div>
+
+                <div class="services-grid grid-3">
+                    <!-- Service 1 -->
+                    <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="service-icon"><i class="fa-solid fa-screw"></i></div>
+                        <h3>ایمپلنت دیجیتال</h3>
+                        <p>کاشت دندان در یک جلسه با راهنمای جراحی سه‌بعدی بدون برش، خونریزی و بخیه.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> ماندگاری مادام‌العمر</li>
+                            <li><i class="fa-solid fa-check"></i> مدت زمان: ۴۵ دقیقه</li>
+                            <li><i class="fa-solid fa-check"></i> دوره نقاهت: ۱ روز</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full service-detail-btn" data-service-id="implant">اطلاعات بیشتر & مشاوره</button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="service-icon"><i class="fa-solid fa-teeth-open"></i></div>
+                        <h3>ارتودنسی نامرئی (Invisalign)</h3>
+                        <p>اصلاح مرتب‌سازی دندان‌ها با الاینرهای شفاف و کاملاً نامرئی بدون سیم‌کشی فلزی.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> بدون محدودیت غذایی</li>
+                            <li><i class="fa-solid fa-check"></i> مدت درمان: ۶ تا ۱۸ ماه</li>
+                            <li><i class="fa-solid fa-check"></i> قابلیت درآوردن هنگام غذا</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full service-detail-btn" data-service-id="ortho">اطلاعات بیشتر & مشاوره</button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>لمینت و کامپوزیت سرامیکی</h3>
+                        <p>طراحی لبخند هالیوودی با سرامیک‌های فوق‌باریک و مقاوم نانو متریال بدون تراش.</p>
+                        <ul class="service-features">
+                            <li><i class="fa-solid fa-check"></i> ظاهری بسیار طبیعی</li>
+                            <li><i class="fa-solid fa-check"></i> مقاوم در برابر تغییر رنگ</li>
+                            <li><i class="fa-solid fa-check"></i> ساخت در لابراتوار اختصاصی</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full service-detail-btn" data-service-id="cosmetic">اطلاعات بیشتر & مشاوره</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION (BEFORE / AFTER) -->
+        <section class="gallery-section section-padding" id="gallery">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">نتایج واقعی درمان</span>
+                    <h2 class="section-title">گالری تغییرات قبل و بعد از درمان</h2>
+                </div>
+
+                <div class="gallery-filters" data-aos="fade-up">
+                    <button class="filter-btn active" data-filter="all">همه</button>
+                    <button class="filter-btn" data-filter="composite">کامپوزیت</button>
+                    <button class="filter-btn" data-filter="laminate">لمینت</button>
+                    <button class="filter-btn" data-filter="implant">ایمپلنت</button>
+                </div>
+
+                <div class="gallery-grid grid-3">
+                    <div class="gallery-card glass-card" data-category="composite" data-aos="zoom-in">
+                        <div class="ba-slider">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=500&q=80" alt="After" class="ba-after">
+                            <div class="ba-before-wrapper">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=500&q=80" alt="Before" class="ba-before">
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="ba-range-slider">
+                            <div class="ba-handle"></div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>اصلاح فرم و رنگ ۸ واحد فک بالا</h4>
+                            <p>تکنیک کامپوزیت نانوسرامیک آلمانی</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card glass-card" data-category="laminate" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="ba-slider">
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=500&q=80" alt="After" class="ba-after">
+                            <div class="ba-before-wrapper">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=500&q=80" alt="Before" class="ba-before">
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="ba-range-slider">
+                            <div class="ba-handle"></div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>لمینت سرامیکی E-Max</h4>
+                            <p>طراحی لبخند هالیوودی ۱۰ واحد</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-card glass-card" data-category="implant" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="ba-slider">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=500&q=80" alt="After" class="ba-after">
+                            <div class="ba-before-wrapper">
+                                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=500&q=80" alt="Before" class="ba-before">
+                            </div>
+                            <input type="range" min="0" max="100" value="50" class="ba-range-slider">
+                            <div class="ba-handle"></div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>کاشت ایمپلنت کامل فک</h4>
+                            <p>روش دیجیتال و بارگذاری فوری روکش</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCTORS SECTION -->
+        <section class="doctors-section section-padding bg-alt" id="doctors">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">تیم متخصصین رویال</span>
+                    <h2 class="section-title">با پزشکان برجسته ما آشنا شوید</h2>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Doctor 1 -->
+                    <div class="doctor-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="doctor-img-box">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="دکتر امیرحسین رضایی" loading="lazy">
+                            <div class="doctor-socials">
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                        <div class="doctor-details">
+                            <h3>دکتر امیرحسین رضایی</h3>
+                            <span class="doctor-spec">متخصص جراحی ایمپلنت و لثه</span>
+                            <p>فلوشیپ ایمپلنتولوژی از دانشگاه آلمان با بیش از ۱۵ سال سابقه موفق.</p>
+                            <div class="doctor-meta">
+                                <span><i class="fa-solid fa-graduation-cap"></i> بورد تخصصی</span>
+                                <span><i class="fa-solid fa-briefcase"></i> ۱۵+ سال تجربه</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Doctor 2 -->
+                    <div class="doctor-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="doctor-img-box">
+                            <img src="https://images.unsplash.com/photo-1594824813566-82823d293f77?auto=format&fit=crop&w=600&q=80" alt="دکتر سارا صبوری" loading="lazy">
+                            <div class="doctor-socials">
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                        <div class="doctor-details">
+                            <h3>دکتر سارا صبوری</h3>
+                            <span class="doctor-spec">متخصص ترمیمی و زیبایی</span>
+                            <p>مدرس دانشگاه و مستر طراحی لبخند دیجیتال (DSD) از سوئیس.</p>
+                            <div class="doctor-meta">
+                                <span><i class="fa-solid fa-graduation-cap"></i> فلوشیپ زیبایی</span>
+                                <span><i class="fa-solid fa-briefcase"></i> ۱۲+ سال تجربه</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Doctor 3 -->
+                    <div class="doctor-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="doctor-img-box">
+                            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80" alt="دکتر مهران علوی" loading="lazy">
+                            <div class="doctor-socials">
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                        <div class="doctor-details">
+                            <h3>دکتر مهران علوی</h3>
+                            <span class="doctor-spec">متخصص ارتودنسی و ناهنجاری فک</span>
+                            <p>عضو انجمن ارتودنتیست‌های آمریکا و متخصص الاینرهای شفاف.</p>
+                            <div class="doctor-meta">
+                                <span><i class="fa-solid fa-graduation-cap"></i> بورد بین‌المللی</span>
+                                <span><i class="fa-solid fa-briefcase"></i> ۱۰+ سال تجربه</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPOINTMENT MULTI-STEP FORM -->
+        <section class="appointment-section section-padding" id="appointment">
+            <div class="container">
+                <div class="glass-card appointment-wrapper" data-aos="fade-up">
+                    <div class="section-header text-center">
+                        <span class="section-subtitle">نوبت‌دهی آنلاین</span>
+                        <h2 class="section-title">رزرو وقت مشاوره و معاینه تخصصی</h2>
+                    </div>
+
+                    <!-- Multi Step Progress Bar -->
+                    <div class="step-progress">
+                        <div class="step-item active" data-step="1">
+                            <span class="step-num">۱</span>
+                            <span class="step-text">انتخاب خدمت</span>
+                        </div>
+                        <div class="step-item" data-step="2">
+                            <span class="step-num">۲</span>
+                            <span class="step-text">زمان و پزشک</span>
+                        </div>
+                        <div class="step-item" data-step="3">
+                            <span class="step-num">۳</span>
+                            <span class="step-text">اطلاعات فردی</span>
+                        </div>
+                    </div>
+
+                    <form id="appointment-form" class="appointment-form">
+                        <!-- Step 1 -->
+                        <div class="form-step active" id="step-1">
+                            <h3>خدمت مورد نظر خود را انتخاب کنید:</h3>
+                            <div class="service-selection-grid grid-3">
+                                <label class="custom-radio-card">
+                                    <input type="radio" name="service" value="ایمپلنت دندان" checked>
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-screw"></i>
+                                        <span>ایمپلنت دندان</span>
+                                    </div>
+                                </label>
+                                <label class="custom-radio-card">
+                                    <input type="radio" name="service" value="اصلاح لبخند & لمینت">
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <span>کامپوزیت / لمینت</span>
+                                    </div>
+                                </label>
+                                <label class="custom-radio-card">
+                                    <input type="radio" name="service" value="ارتودنسی">
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-teeth-open"></i>
+                                        <span>ارتودنسی</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-actions text-left">
+                                <button type="button" class="btn btn-primary next-step">مرحله بعد <i class="fa-solid fa-arrow-left"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="form-step" id="step-2">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>پزشک معالج:</label>
+                                    <select name="doctor" class="form-control" required>
+                                        <option value="دکتر امیرحسین رضایی">دکتر امیرحسین رضایی (ایمپلنت)</option>
+                                        <option value="دکتر سارا صبوری">دکتر سارا صبوری (زیبایی)</option>
+                                        <option value="دکتر مهران علوی">دکتر مهران علوی (ارتودنسی)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>تاریخ پیشنهادی:</label>
+                                    <input type="date" name="date" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-actions space-between">
+                                <button type="button" class="btn btn-outline prev-step">مرحله قبل</button>
+                                <button type="button" class="btn btn-primary next-step">مرحله بعد <i class="fa-solid fa-arrow-left"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="form-step" id="step-3">
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label>نام و نام خانوادگی:</label>
+                                    <input type="text" name="fullname" class="form-control" placeholder="مثال: علی محمدی" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>شماره تماس (همراه):</label>
+                                    <input type="tel" name="phone" class="form-control" placeholder="09123456789" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>توضیحات تکمیلی (اختیاری):</label>
+                                <textarea name="notes" class="form-control" rows="3" placeholder="اگر بیماری خاص یا علائم خاصی دارید بنویسید..."></textarea>
+                            </div>
+                            <div class="form-actions space-between">
+                                <button type="button" class="btn btn-outline prev-step">مرحله قبل</button>
+                                <button type="submit" class="btn btn-primary btn-glow">تأیید و ثبت نهایی رزرو</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Quick Social Booking -->
+                    <div class="social-booking-divider">
+                        <span>یا رزرو سریع از طریق پیام‌رسان‌ها:</span>
+                    </div>
+                    <div class="social-booking-btns">
+                        <a href="https://wa.me/989123456789" target="_blank" class="social-btn whatsapp"><i class="fa-brands fa-whatsapp"></i> واتساپ</a>
+                        <a href="#" class="social-btn eitaa"><i class="fa-solid fa-paper-plane"></i> ایتا</a>
+                        <a href="#" class="social-btn bale"><i class="fa-solid fa-comments"></i> بله</a>
+                        <a href="#" class="social-btn rubika"><i class="fa-solid fa-message"></i> روبیکا</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS (SWIPER) -->
+        <section class="testimonials-section section-padding bg-alt">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">نظرات مراجعین</span>
+                    <h2 class="section-title">تجربه مراجعین ما از کلینیک رویال</h2>
+                </div>
+
+                <div class="swiper testimonial-swiper" data-aos="fade-up">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card glass-card">
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p>"من ترس شدید از دندانپزشکی داشتم. اما جراحی ایمپلنت دیجیتال دکتر رضایی واقعاً بدون درد بود و همان روز توانستم غذا بخورم!"</p>
+                                <div class="user-info">
+                                    <strong>مهندس کامران رستمی</strong>
+                                    <span>بیمار ایمپلنت</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card glass-card">
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <p>"کامپوزیت‌های سرامیکی خانم دکتر صبوری فوق‌العاده طبیعی شده. دقیقاً همان لبخندی شد که سال‌ها آرزویش را داشتم."</p>
+                                <div class="user-info">
+                                    <strong>دکتر مریم امیری</strong>
+                                    <span>بیمار زیبایی</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="faq-section section-padding" id="faq">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">پاسخ به سوالات شما</span>
+                    <h2 class="section-title">سوالات متداول مراجعین</h2>
+                </div>
+
+                <div class="faq-accordion max-w-800">
+                    <div class="faq-item glass-card" data-aos="fade-up">
+                        <div class="faq-header">
+                            <h3>آیا ایمپلنت دندان واقعاً بدون درد انجام می‌شود؟</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <p>بله، با استفاده از بیحسی‌های کامپیوتری مدرن و روش دیجیتال (بدون برش لثه)، فرآیند جراحی کاملاً بدون درد بوده و دوره نقاهت به کمتر از ۲۴ ساعت کاهش می‌یابد.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="faq-header">
+                            <h3>شرایط پرداخت اقساطی به چه صورت است؟</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <p>برای درمان‌های جامع مانند ایمپلنت کامل و لمینت، امکان پرداخت اقساطی بدون کارمزد با چک صیادی تا ۱۲ ماه فراهم می‌باشد.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="faq-header">
+                            <h3>طول عمر لمینت و کامپوزیت چقدر است؟</h3>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-body">
+                            <p>لمینت‌های سرامیکی بین ۱۵ تا ۲۰ سال و کامپوزیت‌های نانوسرامیک بین ۷ تا ۱۰ سال در صورت رعایت بهداشت دهان و دندان ماندگاری دارند.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG SECTION -->
+        <section class="blog-section section-padding bg-alt" id="blog">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">مجله سلامت دهان و دندان</span>
+                    <h2 class="section-title">آخرین مقالات و آموزش‌های تخصصی</h2>
+                </div>
+
+                <div class="grid-3">
+                    <article class="blog-card glass-card" data-aos="fade-up">
+                        <div class="blog-img">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="ایمپلنت یا پروتز" loading="lazy">
+                            <span class="blog-category">ایمپلنت</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-date"><i class="fa-regular fa-calendar"></i> ۲ تیر ۱۴۰۵</span>
+                            <h3>مقایسه ایمپلنت دیجیتال با روش‌های سنتی کاشت دندان</h3>
+                            <p>چرا ایمپلنت دیجیتال دارای درصد موفقیت ۹۹٪ و بدون درد است؟</p>
+                            <a href="#" class="read-more">ادامه مطلب <i class="fa-solid fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="blog-img">
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80" alt="مراقبت لمینت" loading="lazy">
+                            <span class="blog-category">زیبایی</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-date"><i class="fa-regular fa-calendar"></i> ۲۸ خرداد ۱۴۰۵</span>
+                            <h3>۱۰ نکته حیاتی برای افزایش طول عمر لمینت‌های سرامیکی</h3>
+                            <p>راهنمای کامل مراقبت و تغذیه بعد از انجام خدمات زیبایی دندان.</p>
+                            <a href="#" class="read-more">ادامه مطلب <i class="fa-solid fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="blog-img">
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80" alt="ارتودنسی شفاف" loading="lazy">
+                            <span class="blog-category">ارتودنسی</span>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-date"><i class="fa-regular fa-calendar"></i> ۱۵ خرداد ۱۴۰۵</span>
+                            <h3>مزایای ارتودنسی نامرئی نسبت به سیم‌کشی ثابت</h3>
+                            <p>چگونه بدون متوجه شدن دیگران دندان‌های مرتبی داشته باشیم؟</p>
+                            <a href="#" class="read-more">ادامه مطلب <i class="fa-solid fa-arrow-left"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section section-padding" id="contact">
+            <div class="container">
+                <div class="grid-2">
+                    <div class="contact-info" data-aos="fade-right">
+                        <span class="section-subtitle">ارتباط با ما</span>
+                        <h2 class="section-title">منتظر حضورتان در کلینیک رویال هستیم</h2>
+                        <p class="section-text">برای مشاوره حضوری یا دریافت پاسخ سوالات، می‌توانید از طریق راه‌های ارتباطی زیر با ما در تماس باشید.</p>
+
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <strong>آدرس کلینیک:</strong>
+                                    <p>تهران، خیابان فرشته، نرسیده به چناران، پلاک ۱۰۰، ساختمان رویال، طبقه ۵</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <strong>شماره تماس و مشاوره:</strong>
+                                    <p><a href="tel:02112345678">۰۲۱-۱۲۳۴۵۶۷۸</a> | <a href="tel:09123456789">۰۹۱۲-۳۴۵۶۷۸۹</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <strong>ساعات کاری:</strong>
+                                    <p>شنبه تا پنجشنبه: ۹:۰۰ صبح الی ۲۱:۰۰ شب</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-container glass-card" data-aos="fade-left">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3237.531238910839!2d51.4231!3d35.7911!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQ3JzI4LjAiTiA1McKwMjUnMjMuMiJF!5e0!3m2!1sen!2sir!4v1620000000000!5m2!1sen!2sir" width="100%" height="100%" style="border:0; min-height: 350px; border-radius: 16px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content grid-4">
+            <div class="footer-col">
+                <a href="#home" class="logo">
+                    <i class="fa-solid fa-tooth logo-icon"></i>
+                    <div class="logo-text">
+                        <span class="logo-title">ROYAL</span>
+                        <span class="logo-subtitle">DENTAL CLINIC</span>
+                    </div>
+                </a>
+                <p class="footer-desc">پیشرفته‌ترین مرکز دندانپزشکی دیجیتال و زیبایی در ایران. ارائه خدمات طبق متدهای روز اروپا و آمریکا.</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="#home">صفحه اصلی</a></li>
+                    <li><a href="#about">درباره کلینیک</a></li>
+                    <li><a href="#services">خدمات تخصصی</a></li>
+                    <li><a href="#doctors">پزشکان متخصص</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>خدمات اصلی</h4>
+                <ul>
+                    <li><a href="#services">ایمپلنت بدون درد</a></li>
+                    <li><a href="#services">اصلاح طرح لبخند</a></li>
+                    <li><a href="#services">ارتودنسی شفاف</a></li>
+                    <li><a href="#services">عصب‌کشی با میکروسکوپ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>شبکه‌های اجتماعی</h4>
+                <p>ما را در شبکه‌های اجتماعی دنبال کنید:</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>© ۲۰۲۶ تمامی حقوق مادی و معنوی متعلق به کلینیک دندانپزشکی رویال می‌باشد.</p>
+        </div>
+    </footer>
+
+    <!-- Back To Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Quick Call Button -->
+    <a href="tel:02112345678" class="floating-call-btn" aria-label="Call Us">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+    <!-- ADMIN PANEL DASHBOARD MODAL UI -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-container glass-card">
+            <button class="admin-close" id="adminClose"><i class="fa-solid fa-xmark"></i></button>
+
+            <aside class="admin-sidebar">
+                <div class="admin-brand">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>رویال پنل</span>
+                </div>
+                <ul class="admin-menu">
+                    <li class="active" data-page="dash-main"><i class="fa-solid fa-chart-pie"></i> داشبورد</li>
+                    <li data-page="dash-appts"><i class="fa-solid fa-calendar-check"></i> نوبت‌ها <span class="badge">۵</span></li>
+                    <li data-page="dash-doctors"><i class="fa-solid fa-user-doctor"></i> مدیریت پزشکان</li>
+                    <li data-page="dash-analytics"><i class="fa-solid fa-chart-line"></i> آمار & آنالیتیکس</li>
+                    <li data-page="dash-settings"><i class="fa-solid fa-gear"></i> تنظیمات سیستم</li>
+                </ul>
+            </aside>
+
+            <main class="admin-main">
+                <!-- Top Header -->
+                <div class="admin-header">
+                    <h2>داشبورد مدیریت کلینیک</h2>
+                    <div class="admin-user">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=100&q=80" alt="Admin Avatar">
+                        <div>
+                            <strong>مدیر کل سیستم</strong>
+                            <span>سطح دسترسی: کامل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 1: Main Stats -->
+                <div class="admin-page active" id="dash-main">
+                    <div class="grid-3">
+                        <div class="stat-box">
+                            <i class="fa-solid fa-calendar-day icon-blue"></i>
+                            <div>
+                                <h3>نوبت‌های امروز</h3>
+                                <strong>۱۲ بیمار</strong>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fa-solid fa-money-bill-trend-up icon-green"></i>
+                            <div>
+                                <h3>درآمد ماه جاری</h3>
+                                <strong>۴۵۰,۰۰۰,۰۰۰ تومان</strong>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fa-solid fa-users icon-purple"></i>
+                            <div>
+                                <h3>بیماران جدید</h3>
+                                <strong>۳۴ نفر</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrapper margin-top-20">
+                        <h3>آخرین درخواست‌های نوبت‌دهی</h3>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>نام بیمار</th>
+                                    <th>شماره تماس</th>
+                                    <th>Dنام خدمت</th>
+                                    <th>پزشک</th>
+                                    <th>تاریخ</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-appointments-list">
+                                <tr>
+                                    <td>رضا محمدی</td>
+                                    <td>۰۹۱۲۱۱۱۱۱۱۱</td>
+                                    <td>ایمپلنت دندان</td>
+                                    <td>دکتر رضایی</td>
+                                    <td>۱۴۰۵/۰۵/۰۱</td>
+                                    <td><span class="status-badge pending">در انتظار تأیید</span></td>
+                                </tr>
+                                <tr>
+                                    <td>سارا کاظمی</td>
+                                    <td>۰۹۱۲۲۲۲۲۲۲۲</td>
+                                    <td>کامپوزیت زیبایی</td>
+                                    <td>دکتر صبوری</td>
+                                    <td>۱۴۰۵/۰۵/۰۲</td>
+                                    <td><span class="status-badge confirmed">تأیید شده</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- JS Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <!-- Custom JS Script -->
+    <script src="script.js"></script>
+</body>
+</html>
